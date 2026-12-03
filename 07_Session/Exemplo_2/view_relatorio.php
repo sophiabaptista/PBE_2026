@@ -1,9 +1,9 @@
-<?php
-session_start();
+<?php 
+    session_start();
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@ session_start();
 </head>
 <body>
     <h1>Relatório de alunos</h1>
-    <<?php if(isset($_SESSION['nome'])): ?>
+    <?php if(isset($_SESSION['nome'])): ?>
         <p>Nome: <?= $_SESSION['nome']?></p>
         <p>Curso: <?= $_SESSION['curso']?></p>
     <?php else: ?>
@@ -19,7 +19,7 @@ session_start();
     <?php endif; ?>
     <h2>Turma</h2>
     <?php if(isset($_SESSION['turma'])): ?>
-        <p>Total de alunos: <? = count($_SESSION['turma'])?></p>
+        <p>Total de alunos: <?= count($_SESSION['turma'])?></p>
         <table border="1">
             <thead>
                 <tr>
@@ -32,16 +32,17 @@ session_start();
             <tbody>
                 <?php foreach($_SESSION['turma'] as $id => $aluno): ?>
                     <tr>
-                        <td><?= $id?></td>
+                        <td><?= $id ?></td>
                         <td><?= $aluno['nome'] ?></td>
                         <td><?= $aluno['curso'] ?></td>
-                        <td>Depois</td>
+                        <td><a href="excluir.php?id=<?= $id ?>"> Excluir</a></td>
                     </tr>
                 <?php endforeach ?>
             </tbody>
+        </table>
     <?php else: ?>
-        <p>nenhum aluno encontrado na turma </p>
+        <p>nenhum aluno na turma</p>
     <?php endif; ?>
-
+    <a href="view.php">Voltar ao Início</a>
 </body>
 </html>
